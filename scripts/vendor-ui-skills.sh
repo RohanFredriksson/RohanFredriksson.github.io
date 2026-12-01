@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Vendors the three UI skills into .claude/skills/ so a Claude cloud session (which never installs
 # plugins a repo declares) and any local checkout get the same skills with no per-machine setup.
-# Where the repo also serves Copilot, its generated copies are refreshed from these sources at the end.
 #
 #   frontend-design        anthropics/claude-plugins-official  (Apache-2.0)
 #   design-taste-frontend  Leonxlnx/taste-skill                (MIT)
@@ -51,8 +50,3 @@ echo "==> impeccable @ $IMPECCABLE_REF"
 fetch pbakaus/impeccable "$IMPECCABLE_REF" "$work/imp"
 # scripts/bin holds a ~21 MB engine binary; the launcher downloads it to ~/.impeccable/bin on first run.
 vendor "$work/imp/.claude/skills/impeccable" impeccable --exclude /scripts/bin
-
-# Repos that also serve Copilot keep generated copies in .github/skills/; refresh them if so.
-if [ -f "$root/scripts/sync-copilot-skills.mjs" ]; then
-  node "$root/scripts/sync-copilot-skills.mjs"
-fi

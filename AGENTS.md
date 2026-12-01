@@ -31,8 +31,8 @@ Bundle: `ng build` warns above 500 kB initial (errors at 1 MB) and above 4 kB of
 set in `angular.json`. Don't raise the budgets to silence a warning.
 
 The skills are vendored in `.claude/skills/` (update with `scripts/vendor-ui-skills.sh`). Impeccable's design hooks
-are in `.claude/settings.json`, and Playwright is configured in `.mcp.json`. The same tooling is used in the bigtwodle
-repo and kept byte-identical; see "AI-assisted development" in `README.md`. If the automatic hooks are unavailable, run
+are in `.claude/settings.json`, and Playwright is configured in `.mcp.json`; see "AI-assisted development" in
+`README.md`. If the automatic hooks are unavailable, run
 `.claude/skills/impeccable/scripts/impeccable detect <changed-ui-path>...` yourself before finishing, and report any
 checks that could not run.
 

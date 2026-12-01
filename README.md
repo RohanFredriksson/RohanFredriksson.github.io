@@ -63,14 +63,11 @@ For more information on using the Angular CLI, including detailed command refere
 [AGENTS.md](./AGENTS.md) is the rulebook, and [CLAUDE.md](./CLAUDE.md) imports it for Claude Code. Open the repository
 root so the assistant finds them. The UI direction is in [DESIGN.md](./DESIGN.md).
 
-The setup is the same as bigtwodle's (its `RUNBOOK.md`, section 8), without Copilot. These files are kept byte-identical
-in both repos. Change them in bigtwodle and copy them here unchanged:
-`.claude/skills/`, `.claude/settings.json`, `.mcp.json`, `scripts/vendor-ui-skills.sh`, `scripts/playwright-mcp.sh`,
-`scripts/cloud-session-start.sh`. Only AGENTS.md and DESIGN.md are this repo's own.
+The setup started as a copy of bigtwodle's, without Copilot, and is this repo's own: change it here directly.
 
 - **Skills:** `frontend-design`, `design-taste-frontend` and `impeccable` are vendored at pinned versions in
-  `.claude/skills/`. To upgrade, bump the refs in `scripts/vendor-ui-skills.sh` in bigtwodle, run it there, and copy
-  `.claude/skills/` across. Impeccable's engine binary (`scripts/bin/`) is downloaded on first use and is git-ignored.
+  `.claude/skills/`. To upgrade, bump the refs in `scripts/vendor-ui-skills.sh`, run it (it needs `git` and `rsync`),
+  review the diff and commit. Impeccable's engine binary (`scripts/bin/`) is downloaded on first use and is git-ignored.
 - **Design hooks:** `.claude/settings.json` runs Impeccable's detector at session start, after each Edit/Write, and as a
   deeper pass when a turn stops. The commands defer to a user-level Impeccable install if you have one. Locally, warm
   the engine once before relying on the short hook timeouts:
@@ -83,12 +80,4 @@ in both repos. Change them in bigtwodle and copy them here unchanged:
   reported and the session still starts. Re-run it by hand with
   `CLAUDE_CODE_REMOTE=true bash scripts/cloud-session-start.sh`.
   The cloud environment's network access must allow `cdn.playwright.dev`, `playwright.download.prss.microsoft.com`,
-  `playwright.azureedge.net` and `impeccable.style` (Custom, keeping the default list). If bigtwodle's sessions run in
-  the same environment, these hosts are already allowed.
-
-To check for drift against bigtwodle, run this from the folder that holds both checkouts:
-
-```bash
-for p in .claude/skills .claude/settings.json .mcp.json scripts/vendor-ui-skills.sh scripts/playwright-mcp.sh \
-  scripts/cloud-session-start.sh; do diff -r -x bin "bigtwodle/$p" "RohanFredriksson.github.io/$p"; done
-```
+  `playwright.azureedge.net` and `impeccable.style` (Custom, keeping the default list).

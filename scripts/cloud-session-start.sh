@@ -16,28 +16,17 @@ step() {
   if "$@"; then
     echo "cloud-session-start: $name ok"
   else
-    echo "cloud-session-start: $name FAILED (continuing; see RUNBOOK.md 'Cloud sessions')" >&2
+    echo "cloud-session-start: $name FAILED (continuing; see README.md 'AI-assisted development')" >&2
   fi
 }
 
-# npm ci in each npm project at the root or one folder down (a package.json beside its lock), so the
-# same script serves a workspaces monorepo (the root) and a repo of separate apps (frontend/, cdk/...).
 install_deps() {
-  local lock dir stamp want ok=0
-  for lock in package-lock.json */package-lock.json; do
-    dir="$(dirname "$lock")"
-    [ -f "$lock" ] && [ -f "$dir/package.json" ] || continue
-    stamp="$dir/node_modules/.lock-hash"
-    want="$(sha256sum "$lock" | cut -d' ' -f1)"
-    [ -d "$dir/node_modules" ] && [ "$(cat "$stamp" 2>/dev/null)" = "$want" ] && continue
-    if (cd "$dir" && npm ci --no-audit --no-fund); then
-      echo "$want" >"$stamp"
-    else
-      echo "cloud-session-start: npm ci failed in $dir" >&2
-      ok=1
-    fi
-  done
-  return "$ok"
+  local stamp="node_modules/.lock-hash" want
+  want="$(sha256sum package-lock.json | cut -d' ' -f1)"
+  if [ -d node_modules ] && [ "$(cat "$stamp" 2>/dev/null)" = "$want" ]; then
+    return 0
+  fi
+  npm ci --no-audit --no-fund && echo "$want" >"$stamp"
 }
 
 install_browser() {
