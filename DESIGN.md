@@ -3,6 +3,7 @@ name: Rohan Fredriksson
 description: A software engineer's portfolio of games, graphics, and thoughtful tools.
 colors:
   night: "#101517"
+  night-raised: "#1b2225"
   paper: "#fbfafe"
   white: "#ffffff"
   mist: "#f6f7f7"
@@ -131,6 +132,7 @@ back for thin lines.
 ### Neutral
 - **Night** (#101517, `--bg-dark`, also `--ink`): page background, header, hero, footer, project artwork backdrop, and
   the closing Contact band.
+- **Night Raised** (#1b2225, `--night-raised`): the backdrop behind artwork tiles on Night while they load.
 - **Paper** (#fbfafe, `--paper`): the hero name, and the home page's base background.
 - **White** (#ffffff, `--white`): the About band and project cards.
 - **Mist** (#f6f7f7, `--mist`): the Projects band.
@@ -188,8 +190,10 @@ push their tags and links to the bottom so rows line up. The hero is as tall as 
 the intro beside a 3-column grid of project artwork tiles that link to their cards. Breakpoints in use: 600px (header
 wordmark), 700px, 768/769px (Make Ten pages), 900px, 1100px.
 
-The Make Ten pages (`/make-ten`, its privacy policy and support pages) reuse the header and footer, and still use the
-older `.content` column (5vw margins on phones, 20vw from 769px).
+The Make Ten pages (`/make-ten`, `/make-ten/support`, `/make-ten/privacy-policy`) use the same column. Each opens with
+a Night `.page-intro` band (the Make Ten nav, a `.page-title` `h1` in Lora at clamp(2.5rem, 1.8rem + 3vw, 4.5rem), and a
+`.page-lede`), followed by a White `.doc` band of long-form text capped at 68ch (Inter 1.0625rem, line-height 1.7;
+`h2` in Lora 500 at 1.5rem). Each page has its own tab title.
 
 ## Elevation & Depth
 
@@ -238,6 +242,20 @@ Night band in the shared column. On the home page (`<app-footer [contact]="true"
 links, then a bottom line "Rohan Fredriksson, software engineer in Sydney" (name in Lora, the rest Inter at white 0.66).
 On other pages it is only that bottom line, with LinkedIn and GitHub as small text links on the right. The site shows no
 email address; the Make Ten support page keeps its own support address.
+
+### Make Ten nav
+A row of small Inter links at the top of each Make Ten page's Night band: Solver, Support, Privacy policy, and App Store
+(external, with ↗). The current page is Paper with the brand-gradient underline and `aria-current="page"`.
+
+### Make Ten solver
+The carriage-number field is a large Lora input (clamp(2.5rem, 2rem + 2.4vw, 3.75rem), tabular figures, 0.12em
+tracking) with a white 0.28 border on Night that turns Signal Purple on focus, under a visible "Carriage number" label.
+It accepts only digits: input is filtered and trimmed to four digits on every keystroke and paste. The answer is set in
+Lora at clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem) with ×, ÷ and −, in a polite live region that keeps its height. Beside
+it, the app's artwork and an App Store link.
+
+### Contents list
+Long documents open with a Mist panel (8px radius) listing their sections, in two columns from 700px.
 
 ### Hover artwork (signature)
 Each project card, and each artwork tile in the hero, shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on

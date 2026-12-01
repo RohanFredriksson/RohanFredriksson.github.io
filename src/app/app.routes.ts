@@ -5,9 +5,9 @@ import { MakeTenSupportComponent } from './pages/make-ten-support/make-ten-suppo
 import { MakeTenComponent } from './pages/make-ten/make-ten.component';
 
 export const routes: Routes = [
-	{ path: '', component: HomeComponent },
-	{ path: 'make-ten', component: MakeTenComponent },
-	{ path: 'make-ten/privacy-policy', component: MakeTenPrivacyPolicyComponent },
-	{ path: 'make-ten/support', component: MakeTenSupportComponent },
+	{ path: '', component: HomeComponent, title: 'Rohan Fredriksson' },
+	{ path: 'make-ten', component: MakeTenComponent, title: 'Make Ten solver' },
+	{ path: 'make-ten/privacy-policy', component: MakeTenPrivacyPolicyComponent, title: 'Make Ten privacy policy' },
+	{ path: 'make-ten/support', component: MakeTenSupportComponent, title: 'Make Ten support' },
 	{ path: '**', redirectTo: '' }
 ];

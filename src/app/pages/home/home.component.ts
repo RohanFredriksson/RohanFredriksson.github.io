@@ -42,7 +42,7 @@ export class HomeComponent {
       tags: ['Ionic', 'Angular', 'Capacitor'],
       links: [
         { label: 'App Store', href: 'https://apps.apple.com/us/app/make-ten/id6784924394' },
-        { label: 'Web app', href: '/make-ten' }
+        { label: 'Web solver', href: '/make-ten' }
       ]
     },
     {
