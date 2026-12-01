@@ -20,9 +20,9 @@
             type="text"
             inputmode="numeric"
             autocomplete="off"
-            placeholder="1234"
             [value]="code"
             (input)="onInput(codeInput)"
+            (blur)="onBlur()"
             aria-describedby="solver-result"
           />
 
@@ -33,7 +33,7 @@
               } @else {
                 <p class="solver-none">There's no way to make 10 from {{ code }}.</p>
               }
-            } @else if (code.length > 0) {
+            } @else if (showHint) {
               <p class="solver-hint">Enter all four digits.</p>
             }
           </div>

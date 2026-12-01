@@ -16,6 +16,6 @@ export class MakeTenNavComponent {
   readonly pages = [
     { label: 'Solver', path: '/make-ten' },
     { label: 'Support', path: '/make-ten/support' },
-    { label: 'Privacy policy', path: '/make-ten/privacy-policy' }
+    { label: 'Privacy', path: '/make-ten/privacy-policy' }
   ];
 }

@@ -140,9 +140,11 @@ back for thin lines.
 - **Slate** (#253035): project-link text.
 - **Graphite** (#414b53, `--graphite`): project descriptions and the About tool lists.
 - **Muted** (#55606a, `--muted`): declared for secondary text; not used yet.
-- On Night, text is Paper for the name and role line, and white at set opacities: 0.78 (footer links), 0.72 (nav links,
-  tile titles), 0.66 (tagline, footer role). Hairlines are Night at 0.12 (card border) and 0.1 (card footer rule).
-  Text links are underlined at 5px offset, the underline at 0.3 to 0.35 opacity until hover.
+- On Night, text is Paper for names and headings, and white at set opacities held in tokens: `--on-night-text` (0.72:
+  nav links, tile titles, secondary copy), `--on-night-muted` (0.66: tagline, footer role, hints), `--on-night-rule`
+  (0.35: link underlines), `--on-night-border` (0.45, 3.6:1: control borders) and `--on-night-border-hover` (0.7).
+  Hairlines on light surfaces are Night at 0.12 (card border) and 0.1 (card footer rule). Text links are underlined at
+  a 5px offset until hover turns the underline solid. Links in bars and footers are at least 44px tall.
 
 ### Named Rules
 **The Thin Line Rule.** The brand gradient only ever draws a line (a rule or an underline, 4px at most). Never fill a
@@ -168,6 +170,7 @@ the personal voice; Inter stays out of its way.
   white 0.72, and its LinkedIn and GitHub links are set at clamp(2.5rem, 1.6rem + 4vw, 5rem) as the band's display type.
 - **Title** (Lora 500, 1.5rem): project card names (`h3`).
 - **Lead** (Inter 400, clamp(1.25rem, 2vw, 1.6rem)): the hero role line.
+- **Weights:** Lora loads at 500 and Inter at 400 and 600; nothing asks for a weight that isn't loaded.
 - **Body** (Inter 400, 1rem, line-height 1.65): project descriptions. Section copy (About, the Projects intro) is
   1.125rem, capped at 60ch. Hero tagline is clamp(1rem, 1.3vw, 1.125rem) at line-height 1.6, capped at 44ch. All sizes
   are in rem so they follow the reader's text size. The Make Ten pages still use the older fluid `.content` size.
@@ -244,15 +247,17 @@ On other pages it is only that bottom line, with LinkedIn and GitHub as small te
 email address; the Make Ten support and privacy pages give rohan.fredriksson.developer@gmail.com for support.
 
 ### Make Ten nav
-A row of small Inter links at the top of each Make Ten page's Night band: Solver, Support, Privacy policy, and App Store
+A row of small Inter links at the top of each Make Ten page's Night band: Solver, Support, Privacy, and App Store
 (external, with ↗). The current page is Paper with the brand-gradient underline and `aria-current="page"`.
 
 ### Make Ten solver
 The carriage-number field is a large Lora input (clamp(2.5rem, 2rem + 2.4vw, 3.75rem), tabular figures, 0.12em
-tracking) with a white 0.28 border on Night that turns Signal Purple on focus, under a visible "Carriage number" label.
-It accepts only digits: input is filtered and trimmed to four digits on every keystroke and paste. The answer is set in
-Lora at clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem) with ×, ÷ and −, in a polite live region that keeps its height. Beside
-it, the app's artwork and an App Store link.
+tracking), sized from the digit count so four digits always fit, with an `--on-night-border` edge and no placeholder,
+under a visible "Carriage number" label. Focus shows the global purple outline only. It accepts only digits: input is
+filtered and trimmed to four on every keystroke and paste, and "Enter all four digits." appears only after leaving the
+field part-way. The answer is set in Lora at clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem), written with ×, ÷ and − and only
+the brackets that change its meaning (`formatExpression`), in a polite live region that keeps its height. Beside it,
+the app's artwork and an App Store link; on phones the artwork sits to the left of the app text.
 
 ### Contents list
 Long documents open with a Mist panel (8px radius) listing their sections, in two columns from 700px.

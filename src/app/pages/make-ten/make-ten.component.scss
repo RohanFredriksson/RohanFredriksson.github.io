@@ -1,6 +1,6 @@
 .solver {
   display: grid;
-  gap: 56px;
+  gap: 40px;
 
   @media (min-width: 900px) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
@@ -12,16 +12,17 @@
 .solver-label {
   display: block;
   margin: 40px 0 10px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--on-night-text);
   font-size: 0.9375rem;
 }
 
 .solver-input {
   box-sizing: content-box;
-  width: 4.6ch;
-  // Letter-spacing trails the last digit, so the right padding gives that space back.
+  // Four tabular digits, each followed by its letter-spacing, plus room for the caret.
+  width: calc(4ch + 4 * 0.12em + 0.12em);
+  // The last digit's letter-spacing already sits inside the width, so the right padding gives it back.
   padding: 10px calc(18px - 0.12em) 12px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid var(--on-night-border);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.04);
   color: var(--paper);
@@ -33,17 +34,13 @@
   line-height: 1.1;
   transition: border-color 0.2s ease;
 
-  &::placeholder {
-    color: rgba(255, 255, 255, 0.28);
-  }
-
   &:hover {
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--on-night-border-hover);
   }
 
+  // The global purple outline marks focus; the border stays put so there's one ring, not two.
   &:focus-visible {
-    border-color: var(--purple);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
@@ -66,21 +63,38 @@
 }
 
 .solver-hint {
-  color: rgba(255, 255, 255, 0.66);
+  color: var(--on-night-muted);
   font-size: 1.0625rem;
+}
+
+// On phones the artwork sits beside the app's text; from 900px it stacks above it.
+.solver-app {
+  // In em, so a reader with large browser text gets the stacked layout instead of a narrow column.
+  @media (min-width: 24em) and (max-width: 899px) {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-areas: 'art title' 'art text' 'art link';
+    column-gap: 20px;
+    align-content: start;
+
+    .solver-app-art {
+      grid-area: art;
+    }
+
+    .solver-app-title {
+      grid-area: title;
+      margin-top: 0;
+    }
+  }
 }
 
 .solver-app-art {
   display: block;
-  max-width: min(320px, 60%);
+  max-width: 320px;
   overflow: hidden;
   border-radius: var(--radius);
   aspect-ratio: 1;
   background: var(--night-raised);
-
-  @media (min-width: 900px) {
-    max-width: 320px;
-  }
 
   app-hover-gif {
     display: block;
@@ -98,15 +112,17 @@
 .solver-app-text {
   max-width: 40ch;
   margin-bottom: 16px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--on-night-text);
   line-height: 1.6;
 }
 
 .solver-app-link {
+  display: inline-block;
+  padding: 12px 0;
   color: var(--paper);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-color: var(--on-night-rule);
   text-underline-offset: 5px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 

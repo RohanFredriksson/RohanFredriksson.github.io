@@ -1,7 +1,7 @@
 .mt-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 24px;
+  gap: 0 24px;
   margin: 0 0 clamp(32px, 5vw, 56px);
   padding: 0;
   list-style: none;
@@ -10,8 +10,8 @@
 .mt-nav a {
   position: relative;
   display: inline-block;
-  padding: 8px 0;
-  color: rgba(255, 255, 255, 0.72);
+  padding: 12px 0;
+  color: var(--on-night-text);
   font-size: 0.9375rem;
   text-decoration: none;
   transition: color 0.2s ease;
@@ -20,7 +20,7 @@
     content: '';
     position: absolute;
     left: 0;
-    bottom: 2px;
+    bottom: 6px;
     width: 100%;
     height: 2px;
     border-radius: 2px;
