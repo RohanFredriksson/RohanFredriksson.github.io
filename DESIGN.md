@@ -241,7 +241,7 @@ Night band in the shared column. On the home page (`<app-footer [contact]="true"
 (`id="contact"`): the question "Working on something, or just want to connect?", then LinkedIn and GitHub as large Lora
 links, then a bottom line "Rohan Fredriksson, software engineer in Sydney" (name in Lora, the rest Inter at white 0.66).
 On other pages it is only that bottom line, with LinkedIn and GitHub as small text links on the right. The site shows no
-email address; the Make Ten support page keeps its own support address.
+email address; the Make Ten support and privacy pages give rohan.fredriksson.developer@gmail.com for support.
 
 ### Make Ten nav
 A row of small Inter links at the top of each Make Ten page's Night band: Solver, Support, Privacy policy, and App Store
