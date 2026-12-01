@@ -3,6 +3,7 @@ name: Rohan Fredriksson
 description: A software engineer's portfolio of games, graphics, and thoughtful tools.
 colors:
   night: "#101517"
+  night-raised: "#1b2225"
   paper: "#fbfafe"
   white: "#ffffff"
   mist: "#f6f7f7"
@@ -21,22 +22,27 @@ colors:
 typography:
   display:
     fontFamily: "Lora, serif"
-    fontSize: "clamp(3rem, 7vw, 6rem)"
+    fontSize: "min(max(3rem, 7vw), 6rem, 12.5vw)"
     fontWeight: 500
     lineHeight: 1.02
     letterSpacing: "-0.01em"
   headline:
-    fontFamily: "Lora, Segoe UI, Roboto, Helvetica Neue, sans-serif"
-    fontSize: "calc(25px + 0.390625vw)"
-    fontWeight: 300
+    fontFamily: "Lora, serif"
+    fontSize: "clamp(2rem, 1.5rem + 1.6vw, 2.75rem)"
+    fontWeight: 500
   title:
-    fontFamily: "Lora, Segoe UI, Roboto, Helvetica Neue, sans-serif"
+    fontFamily: "Lora, serif"
     fontSize: "1.5rem"
-    fontWeight: 300
+    fontWeight: 500
   lead:
     fontFamily: "Inter, Segoe UI, Roboto, Helvetica Neue, sans-serif"
-    fontSize: "clamp(1.25rem, 2.5vw, 1.8rem)"
+    fontSize: "clamp(1.25rem, 2vw, 1.6rem)"
     fontWeight: 400
+  body-large:
+    fontFamily: "Inter, Segoe UI, Roboto, Helvetica Neue, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.65
   body:
     fontFamily: "Inter, Segoe UI, Roboto, Helvetica Neue, sans-serif"
     fontSize: "1rem"
@@ -49,7 +55,7 @@ typography:
     letterSpacing: "0.04em"
   nav:
     fontFamily: "Lora, serif"
-    fontSize: "clamp(0.95rem, 2vw, 1.05rem)"
+    fontSize: "1rem"
 rounded:
   rule: "2px"
   base: "8px"
@@ -59,26 +65,10 @@ spacing:
   actions-gap: "16px"
   card-gap: "24px"
   card-padding: "22px"
-  section-y: "60px"
-  projects-y: "72px"
+  section-y: "clamp(64px, 9vw, 112px)"
   container-max: "1180px"
   header-height: "64px"
 components:
-  button-primary:
-    backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.base}"
-    padding: "12px 26px"
-  button-primary-hover:
-    backgroundColor: "{colors.purple}"
-    textColor: "{colors.white}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.white}"
-    rounded: "{rounded.base}"
-    padding: "12px 26px"
-  button-secondary-hover:
-    textColor: "{colors.purple}"
   project-card:
     backgroundColor: "{colors.white}"
     rounded: "{rounded.base}"
@@ -90,11 +80,6 @@ components:
     padding: "5px 10px"
   project-link:
     textColor: "{colors.slate}"
-  brand-mark:
-    backgroundColor: "{colors.purple}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.base}"
-    size: "34px"
   site-header:
     backgroundColor: "{colors.night}"
     height: "{spacing.header-height}"
@@ -112,7 +97,7 @@ front door (the sticky header and the hero) gives way to light paper sections wh
 framed cards. The colour lives in the project artwork, which wakes up on hover, and in a single four-colour gradient
 used as a thin rule or underline.
 
-Components are tactile and confident: solid buttons with a clear filled and outlined pair, cards with a firm hairline
+Components are tactile and confident: underlined text links rather than buttons, cards with a firm hairline
 edge, pill tags, and links whose arrow nudges when you reach for them. Nothing floats or glows; the craft shows in
 small, exact responses to the pointer.
 
@@ -131,37 +116,42 @@ A near-black night and soft paper neutrals, with purple as the one interactive a
 back for thin lines.
 
 ### Primary
-- **Signal Purple** (#9b5de5, `--purple`): the interactive accent. Hover state of both buttons, the brand-name and
-  project-link hover colour, and the fill of the "RF" brand mark. Also the first stop of the brand gradient.
+- **Signal Purple** (#9b5de5, `--purple`): the interactive accent. Hover state of the wordmark, the contact links and
+  project-link hover colour, focus rings and text selection. Also the first stop of the brand gradient.
 
 ### Secondary
-- **Muted Plum** (#67517c): project eyebrows and the project-link arrow; the quiet, readable version of purple on light
-  surfaces.
+- **Muted Plum** (#67517c, `--plum`): project eyebrows and the project-link arrow; the quiet, readable version of purple
+  on light surfaces.
 - **Deep Plum** (#49365c) on **Lilac Wash** (#f2eff6): the project tag pills.
 
 ### Tertiary
 - **Brand Gradient** (`--brand-gradient`: linear-gradient(90deg, #9b5de5, #f15bb5, #00bbf9, #00f5d4)): Signal Purple,
-  **Hot Pink** (#f15bb5), **Electric Blue** (#00bbf9) and **Aqua Teal** (#00f5d4). Used only as the 4px hero rule and
-  the 2px nav-link hover underline. The pink, blue and teal stops have no other use.
+  **Hot Pink** (#f15bb5), **Electric Blue** (#00bbf9) and **Aqua Teal** (#00f5d4). Used only as the 2px nav-link
+  underline (on hover, and under the current section). The pink, blue and teal stops have no other use.
 
 ### Neutral
 - **Night** (#101517, `--bg-dark`, also `--ink`): page background, header, hero, footer, project artwork backdrop, and
-  primary-button text.
+  the closing Contact band.
+- **Night Raised** (#1b2225, `--night-raised`): the backdrop behind artwork tiles on Night while they load.
 - **Paper** (#fbfafe, `--paper`): the hero name, and the home page's base background.
-- **White** (#ffffff): the About band, project cards, and the primary button.
-- **Mist** (#f6f7f7): the Projects band.
-- **Linen** (#efeae1): the Contact band, a warm full stop before the footer.
-- **Slate** (#253035): project-link text, and the background of the About section's technology badges.
-- **Graphite** (#414b53): project description text.
+- **White** (#ffffff, `--white`): the About band and project cards.
+- **Mist** (#f6f7f7, `--mist`): the Projects band.
+- **Linen** (#efeae1): retired; Contact is now part of the Night footer.
+- **Slate** (#253035): project-link text.
+- **Graphite** (#414b53, `--graphite`): project descriptions and the About tool lists.
 - **Muted** (#55606a, `--muted`): declared for secondary text; not used yet.
-- On Night, text is white at set opacities: 0.82 (role line), 0.78 (nav links), 0.7 (eyebrow), 0.6 (tagline). Hairlines
-  are Night at 0.12 (card border) and 0.1 (card footer rule), or white at 0.07 (header) and 0.28 (secondary button).
+- On Night, text is Paper for names and headings, and white at set opacities held in tokens: `--on-night-text` (0.72:
+  nav links, tile titles, secondary copy), `--on-night-muted` (0.66: tagline, footer role, hints), `--on-night-rule`
+  (0.35: link underlines), `--on-night-border` (0.45, 3.6:1: control borders) and `--on-night-border-hover` (0.7).
+  Hairlines on light surfaces are Night at 0.12 (card border) and 0.1 (card footer rule). Text links are underlined at
+  a 5px offset until hover turns the underline solid. Links in bars and footers are at least 44px tall.
 
 ### Named Rules
 **The Thin Line Rule.** The brand gradient only ever draws a line (a rule or an underline, 4px at most). Never fill a
 surface or set text in it.
 
-**The One Accent Rule.** Interactive colour is Signal Purple, and only on hover or as the brand mark. Every other colour
+**The One Accent Rule.** Interactive colour is Signal Purple (Muted Plum where it must carry white text), and only on
+hover, focus or selection. Every other colour
 on a page belongs to the project artwork.
 
 ## Typography
@@ -173,56 +163,61 @@ on a page belongs to the project artwork.
 the personal voice; Inter stays out of its way.
 
 ### Hierarchy
-- **Display** (Lora 500, clamp(3rem, 7vw, 6rem), line-height 1.02, -0.01em): the hero name only.
-- **Hero eyebrow** (Lora italic, clamp(1rem, 2vw, 1.3rem)): the line above the name.
-- **Headline** (Lora 300, calc(25px + 0.390625vw)): section headings (`h1`: "About me", "Projects").
-- **Title** (Lora 300, 1.5rem): project card names (`h2`).
-- **Lead** (Inter 400, clamp(1.25rem, 2.5vw, 1.8rem)): the hero role line.
-- **Body** (Inter 400, 1rem, line-height 1.65): project descriptions and section copy. Hero tagline is
-  clamp(1rem, 1.6vw, 1.2rem) at line-height 1.6, capped at 60ch. The About and Contact bands use the older fluid
-  `.content` size (calc(15px + 0.390625vw) on phones, calc(10px + 0.390625vw) above 768px).
+- **Display** (Lora 500, min(max(3rem, 7vw), 6rem, 12.5vw), line-height 1.02, -0.015em): the hero name only, the
+  page's one `h1`. The vw cap keeps it on screen at large text sizes.
+- **Headline** (Lora 500, clamp(2rem, 1.5rem + 1.6vw, 2.75rem), line-height 1.1): section headings (`.section-title`,
+  `h2`: "About me", "Projects"). Contact's question is an `h2` in Lora 500 at clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem),
+  white 0.72, and its LinkedIn and GitHub links are set at clamp(2.5rem, 1.6rem + 4vw, 5rem) as the band's display type.
+- **Title** (Lora 500, 1.5rem): project card names (`h3`).
+- **Lead** (Inter 400, clamp(1.25rem, 2vw, 1.6rem)): the hero role line.
+- **Weights:** Lora loads at 500 and Inter at 400 and 600; nothing asks for a weight that isn't loaded.
+- **Body** (Inter 400, 1rem, line-height 1.65): project descriptions. Section copy (About, the Projects intro) is
+  1.125rem, capped at 60ch. Hero tagline is clamp(1rem, 1.3vw, 1.125rem) at line-height 1.6, capped at 44ch. All sizes
+  are in rem so they follow the reader's text size. The Make Ten pages still use the older fluid `.content` size.
 - **Label** (Inter 600, 0.8em, 0.04em, uppercase): project eyebrows.
-- **Nav** (Lora, clamp(0.95rem, 2vw, 1.05rem)): header links and the brand name.
+- **Nav** (Lora, 1rem; the wordmark 1.125rem 500): header links and the wordmark, and the footer name.
 
 ### Named Rules
-**The Serif Speaks Rule.** Lora is for names, headings and navigation. Paragraphs, buttons, tags and labels are Inter.
+**The Serif Speaks Rule.** Lora is for names, headings and navigation (the large Contact links count as navigation).
+Paragraphs, buttons, tags and labels are Inter.
 
 ## Layout
 
-A single long home page of full-width bands (hero, About, Projects, Contact, footer), each with its own background
-tone, under a 64px sticky header. Newer bands centre their content in a 1180px container with 6vw side padding; the
-older About and Contact bands use `.content` margins of 5vw on phones and 20vw from 769px.
+A single long home page of full-width bands (hero, About, Projects, then Contact and the footer as one Night band), each with its own background
+tone, under a 64px sticky header. Every band, the header and the footer centre their content in the same 1180px column
+with 6vw side padding (`.section-inner`), so everything shares one left edge. Bands are clamp(64px, 9vw, 112px) tall
+above and below. The hero and About split into 5/7 or 7/5 columns from 900px.
 
 The project grid is one column, two from 700px and three from 1100px, with 24px gaps. Cards stretch to equal height and
-push their tags and links to the bottom so rows line up. The hero is at least 74vh tall with 148px top and 104px bottom
-padding. Breakpoints in use: 470px and 480px (footer and brand name collapse), 700px, 768/769px, 1100px.
+push their tags and links to the bottom so rows line up. The hero is as tall as its content: the name full width, then
+the intro beside a 3-column grid of project artwork tiles that link to their cards. Breakpoints in use: 600px (header
+wordmark), 700px, 768/769px (Make Ten pages), 900px, 1100px.
 
-The Make Ten pages (`/make-ten`, its privacy policy and support pages) reuse the header, footer and `.content` column
-patterns.
+The Make Ten pages (`/make-ten`, `/make-ten/support`, `/make-ten/privacy-policy`) use the same column. Each opens with
+a Night `.page-intro` band (the Make Ten nav, a `.page-title` `h1` in Lora at clamp(2.5rem, 1.8rem + 3vw, 4.5rem), and a
+`.page-lede`), followed by a White `.doc` band of long-form text capped at 68ch (Inter 1.0625rem, line-height 1.7;
+`h2` in Lora 500 at 1.5rem). Each page has its own tab title.
 
 ## Elevation & Depth
 
-Flat. Depth comes from tonal bands and hairline borders, not shadows. The only shadow is a faint inset at the top of
-each section (`box-shadow: inset 0 5px 5px -5px rgba(0, 0, 0, 0.1)`) that marks the seam between bands. The hero adds
-two soft radial glows of purple (0.2) and teal (0.12) on Night for atmosphere.
+Flat. Depth comes from tonal bands and hairline card borders, not shadows. There are no shadows or glows anywhere; the
+change of band tone is the seam.
 
 ### Named Rules
 **The Flat Card Rule.** Cards and buttons never lift. A hover changes colour, an arrow, or the artwork, never elevation.
 
 ## Shapes
 
-One gently rounded corner everywhere (8px, `--radius`): buttons, project cards and the brand mark. Pills (999px) are
-reserved for tags; the hero rule has a 2px radius. Project artwork is square (aspect-ratio 1) and clipped to the card.
+One gently rounded corner everywhere (8px, `--radius`): buttons, project cards and the hero artwork tiles. Pills (999px)
+are reserved for tags. Project artwork is square (aspect-ratio 1) and clipped to the card.
 
 ## Components
 
 ### Buttons
-Tactile and confident: a solid filled button and an outlined partner, sized for a thumb.
-- **Shape:** gently rounded (8px).
-- **Primary:** White fill and border, Night text, Inter 600 at 1rem, 12px 26px padding.
-- **Hover:** Primary fills Signal Purple with white text; Secondary's border and text turn Signal Purple. Colour
-  transitions at 0.2s ease.
-- **Secondary:** transparent with a white 0.28 border and white text; used beside Primary on Night.
+There are no buttons on the site; actions are links.
+- **Text links:** Inter 600, underlined at a 5px offset in a faint tone that turns solid on hover.
+- **Contact links:** Lora display size on Night, Paper text with a faint 0.04em underline; hover turns them Signal
+  Purple with a solid underline. Colour transitions at 0.2s ease.
 
 ### Chips (project tags)
 - **Style:** Deep Plum text on Lilac Wash, pill radius, 5px 10px padding, 0.76em.
@@ -236,15 +231,44 @@ Tactile and confident: a solid filled button and an outlined partner, sized for 
 - **Internal Padding:** 22px.
 
 ### Navigation
-- **Style:** sticky Night bar, 64px tall, white 0.07 bottom hairline. "RF" brand mark (34px Signal Purple square) and
-  Lora brand name on the left; Lora section links on the right.
-- **States:** links go from white 0.78 to white on hover while a 2px brand-gradient underline grows from the left
-  (0.25s). The brand name turns Signal Purple on hover.
-- **Mobile:** the brand name hides below 480px; the links stay.
+- **Style:** sticky Night bar, 64px tall, no border. A plain Lora wordmark on the left; Lora section links (real `#id`
+  anchors) on the right.
+- **States:** links go from white 0.72 to Paper on hover while a 2px brand-gradient underline grows from the left
+  (0.25s). The section under the header keeps the underline and gets `aria-current`. The wordmark turns Signal Purple
+  on hover.
+- **Home page:** the wordmark stays hidden while the hero name is on screen, then fades in; below 600px it is not shown
+  on the home page at all. Other pages always show it.
+
+### Footer and Contact
+Night band in the shared column. On the home page (`<app-footer [contact]="true">`) it is the Contact section
+(`id="contact"`): the question "Working on something, or just want to connect?", then LinkedIn and GitHub as large Lora
+links, then a bottom line "Rohan Fredriksson, software engineer in Sydney" (name in Lora, the rest Inter at white 0.66).
+On other pages it is only that bottom line, with LinkedIn and GitHub as small text links on the right. The site shows no
+email address; the Make Ten support and privacy pages give rohan.fredriksson.developer@gmail.com for support.
+
+### Make Ten nav
+A row of small Inter links at the top of each Make Ten page's Night band: Solver, Support, Privacy, and App Store
+(external, with ↗). The current page is Paper with the brand-gradient underline and `aria-current="page"`.
+
+### Make Ten solver
+The carriage-number field is a large Lora input (clamp(2.5rem, 2rem + 2.4vw, 3.75rem), tabular figures, 0.12em
+tracking), sized from the digit count so four digits always fit, with an `--on-night-border` edge and no placeholder,
+under a visible "Carriage number" label. Focus shows the global purple outline only. It accepts only digits: input is
+filtered and trimmed to four on every keystroke and paste, and "Enter all four digits." appears only after leaving the
+field part-way. The answer is set in Lora at clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem), written with ×, ÷ and − and only
+the brackets that change its meaning (`formatExpression`), in a polite live region that keeps its height. Beside it,
+the app's artwork and an App Store link; on phones the artwork sits to the left of the app text.
+
+### Contents list
+Long documents open with a Mist panel (8px radius) listing their sections, in two columns from 700px.
 
 ### Hover artwork (signature)
-Each project card shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on
-hover, while the image scales to 1.03 over 0.6s. The still sets the size; the animation covers it.
+Each project card, and each artwork tile in the hero, shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on
+hover, while the image scales to 1.03 over 0.6s (no scale with reduced motion). The still sets the size; the animation
+covers it. Animations download only on the first hover, so touch devices never fetch them, and the cross-fade waits
+until the animation has loaded or started playing. Use MP4 (H.264) for photographic animation, lossless animated WebP
+for pixel art and flat colour, and WebP or JPEG stills; GIF is not used. Stills on the first screen load eagerly
+(`[lazy]="false"`), the rest lazily.
 
 ### Project links
 Slate Inter 600 links with an arrow in Muted Plum (↗ for external, → for on-site). On hover or focus the text turns
@@ -258,7 +282,8 @@ Signal Purple and the arrow nudges up-right by 2px/-1px.
 - **Do** keep the 8px radius on new buttons, cards and controls.
 - **Do** keep hover responses small and exact: a colour change, an arrow nudge, the gradient underline, the artwork
   waking up.
-- **Do** let a new section be its own full-width band with its own tone, separated by the inset seam.
+- **Do** let a new section be its own full-width band with its own tone, inside `.section-inner` with a
+  `.section-title` heading.
 
 ### Don't:
 - **Don't** fill a surface or set text in the brand gradient (The Thin Line Rule).

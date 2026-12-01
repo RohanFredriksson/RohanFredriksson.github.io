@@ -1,59 +1,74 @@
 <div>
   <app-header />
 
-  <section class="maketen" style="background-color: #f6f7f7">
-    <div class="maketen-content">
-      <div style="padding-top: 60px; padding-bottom: 60px" class="maketen-column-container">
-        <div class="maketen-column">
-          <h1>Make Ten Calculator</h1>
-          <br />
-          <p>Enter a four digit train code below to find a solution.</p>
-          <br />
+  <section class="page-intro">
+    <div class="section-inner">
+      <app-make-ten-nav />
 
+      <div class="solver">
+        <div class="solver-main">
+          <h1 class="page-title">Make Ten solver</h1>
+          <p class="page-lede">
+            Type the four-digit number from a Sydney train carriage to see one way to make 10.
+          </p>
+
+          <label class="solver-label" for="carriage-number">Carriage number</label>
           <input
-            class="otp-input"
+            #codeInput
+            id="carriage-number"
+            class="solver-input"
             type="text"
             inputmode="numeric"
-            maxlength="4"
-            [ngModel]="code"
-            (ngModelChange)="onCodeChange($event)"
-            placeholder="1234"
-            aria-label="Four digit train code"
+            autocomplete="off"
+            [value]="code"
+            (input)="onInput(codeInput)"
+            (blur)="onBlur()"
+            aria-describedby="solver-result"
           />
 
-          <br />
-          <br />
-
-          @if (answer !== null && answer !== '') {
-            <p>There is a solution!<br /><br />{{ answer }} = 10<br /><br /></p>
-          }
-          @if (answer === null) {
-            <p>There is no solution for this one.<br /><br /><br /><br /></p>
-          }
-          @if (answer === '') {
-            <p><br /><br /><br /><br /></p>
-          }
+          <div id="solver-result" class="solver-result" aria-live="polite">
+            @if (code.length === 4) {
+              @if (answer) {
+                <p class="solver-answer">{{ answer }} = 10</p>
+              } @else {
+                <p class="solver-none">There's no way to make 10 from {{ code }}.</p>
+              }
+            } @else if (showHint) {
+              <p class="solver-hint">Enter all four digits.</p>
+            }
+          </div>
         </div>
 
-        <div class="maketen-column" style="margin-right: 0">
-          <h1>About</h1>
-          <br />
-          <p>
-            The Sydney Trains Make Ten Challenge has become a beloved pastime for commuters seeking a
-            way to make their time on the train more enjoyable.<br /><br />
-            Each carriage is assigned a unique four-digit number. Using all of the digits from this
-            number, players aim to find equations that sum to 10 using basic arithmetic operations.
-            <br /><br />
-            This calculator only checks the following operators: addition, subtraction, multiplication
-            and division.<br /><br />
-            If this calculator is useful to you, please consider buying the Make Ten app. The
-            application has extra features such as a camera scanner and a solution spoiler guard, if you
-            want to know whether a solution exists without being spoiled.
+        <aside class="solver-app" aria-labelledby="solver-app-title">
+          <a class="solver-app-art" [href]="appStoreUrl" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <app-hover-gif animationSrc="/make-ten.webp" frameSrc="/make-ten-static.jpg" alt="" [lazy]="false" />
+          </a>
+          <h2 id="solver-app-title" class="solver-app-title">The Make Ten app</h2>
+          <p class="solver-app-text">
+            Free on the App Store. Scan the number with your camera, solve it yourself in play mode, or use
+            the spoiler guard to check that a solution exists without seeing it.
           </p>
-        </div>
+          <a class="solver-app-link" [href]="appStoreUrl" target="_blank" rel="noopener noreferrer">
+            Get it on the App Store <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section id="footer"><app-footer /></section>
+  <section class="doc">
+    <div class="section-inner">
+      <h2>How it works</h2>
+      <p>
+        Every Sydney Trains carriage has a four-digit number. The challenge is to use all four
+        digits, each once, with basic arithmetic to make 10.
+      </p>
+      <p>
+        This solver tries addition, subtraction, multiplication and division, with brackets in any
+        order, and shows the first solution it finds.
+      </p>
+    </div>
+  </section>
+
+  <app-footer />
 </div>

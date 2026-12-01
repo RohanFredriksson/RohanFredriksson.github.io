@@ -3,79 +3,80 @@
 
   <section class="hero" id="home">
     <div class="hero-content">
-      <p class="hero-eyebrow">Software engineer in Sydney</p>
       <h1 class="hero-name">Rohan Fredriksson</h1>
-      <div class="hero-rule"></div>
-      <p class="hero-role">Games, graphics, and thoughtful tools.</p>
-      <p class="hero-tagline">
-        From real-time fractals and game engines to daily puzzles and colour science,
-        I build software with an eye for craft and design.
-      </p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" (click)="scrollTo('projects')">
-          View Projects
-        </button>
-        <button type="button" class="btn btn-secondary" (click)="scrollTo('contact')">
-          Get in Touch
-        </button>
+
+      <div class="hero-body">
+        <div class="hero-intro">
+          <p class="hero-role">A software engineer in Sydney making games, graphics, and thoughtful tools.</p>
+          <p class="hero-tagline">
+            From real-time fractals and game engines to daily puzzles and colour science,
+            I build software with an eye for craft and design.
+          </p>
+          <p class="hero-links">
+            <a href="https://github.com/RohanFredriksson" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/rohanfredriksson/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+
+        <ul class="hero-work" aria-label="Projects">
+          @for (project of projects; track project.id) {
+            <li>
+              <a class="hero-tile" [href]="'#' + project.id">
+                <span class="hero-tile-art">
+                  @if (project.animationSrc) {
+                    <app-hover-gif [animationSrc]="project.animationSrc" [frameSrc]="project.imageSrc" alt="" [lazy]="false" />
+                  } @else {
+                    <img [src]="project.imageSrc" alt="" />
+                  }
+                </span>
+                <span class="hero-tile-title">{{ project.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </section>
 
-  <section style="background-color: #ffffff" id="about">
-    <div style="padding-top: 60px; padding-bottom: 60px" class="content">
-      <h1>About me</h1>
-      <br />
+  <section class="about" id="about">
+    <div class="section-inner">
+      <h2 class="section-title">About me</h2>
 
-      <div class="column-container">
-        <div class="column">
+      <div class="about-body">
+        <div class="about-bio">
           <p>
-            My name is Rohan Fredriksson. I am a software engineer located in Sydney. I'm passionate
-            about technology, music, and pretty much anything with artistic vision.
+            I'm a software engineer in Sydney, passionate about technology, music, and pretty much
+            anything with artistic vision.
           </p>
-          <br />
           <p>
-            In 2023, I graduated from the University of Sydney with a Bachelor of Computing, majoring
-            in Computer Science. Whilst studying at the University of Sydney, I was awarded the Dean's
-            List of Excellence in Academic Performance award.
+            In 2023 I graduated from the University of Sydney with a Bachelor of Computing, majoring in
+            Computer Science, and was named on the Dean's List of Excellence in Academic Performance.
           </p>
-          <br />
-          <p>I am always learning new languages and frameworks.</p>
-          <br />
-          <br />
+          <p>I'm always learning new languages and frameworks. These are the ones I've worked with so far.</p>
         </div>
 
-        <div class="column" style="margin-right: 0">
-          <img class="badge" alt="typescript" src="https://img.shields.io/badge/typescript-253035?style=for-the-badge&logo=typescript&logoColor=white" />
-          <img class="badge" alt="javascript" src="https://img.shields.io/badge/javascript-253035?style=for-the-badge&logo=javascript&logoColor=white" />
-          <img class="badge" alt="angular" src="https://img.shields.io/badge/angular-253035?style=for-the-badge&logo=angular&logoColor=white" />
-          <img class="badge" alt="react" src="https://img.shields.io/badge/react-253035?style=for-the-badge&logo=react&logoColor=white" />
-          <img class="badge" alt="python" src="https://img.shields.io/badge/python-253035?style=for-the-badge&logo=python&logoColor=white" />
-          <img class="badge" alt="cdk" src="https://img.shields.io/badge/cdk-253035?style=for-the-badge&logo=openjdk&logoColor=white" />
-          <img class="badge" alt="cplusplus" src="https://img.shields.io/badge/c++-253035?style=for-the-badge&logo=cplusplus&logoColor=white" />
-          <img class="badge" alt="c" src="https://img.shields.io/badge/c-253035?style=for-the-badge&logo=c&logoColor=white" />
-          <img class="badge" alt="opengl" src="https://img.shields.io/badge/opengl-253035?style=for-the-badge&logo=opengl&logoColor=white" />
-          <img class="badge" alt="godot" src="https://img.shields.io/badge/godot-253035?style=for-the-badge&logo=godotengine&logoColor=white" />
-          <img class="badge" alt="discord" src="https://img.shields.io/badge/discord.js-253035?style=for-the-badge&logo=discord&logoColor=white" />
-          <img class="badge" alt="html" src="https://img.shields.io/badge/html-253035?style=for-the-badge&logo=html5&logoColor=white" />
-          <img class="badge" alt="css" src="https://img.shields.io/badge/css-253035?style=for-the-badge&logo=css3&logoColor=white" />
-          <img class="badge" alt="git" src="https://img.shields.io/badge/git-253035?style=for-the-badge&logo=git&logoColor=white" />
-        </div>
+        <dl class="about-tools">
+          @for (group of toolGroups; track group.label) {
+            <div>
+              <dt>{{ group.label }}</dt>
+              <dd>{{ group.tools.join(', ') }}</dd>
+            </div>
+          }
+        </dl>
       </div>
     </div>
   </section>
 
-  <section style="background-color: #f6f7f7" id="projects">
-    <div class="content projects-content">
-      <h1>Projects</h1>
-      <br />
+  <section class="projects" id="projects">
+    <div class="section-inner">
+      <h2 class="section-title">Projects</h2>
       <p class="projects-intro">
         A collection of games, experiments, and tools. Each explores a different part of
         what I enjoy about building software.
       </p>
       <div class="project-grid">
         @for (project of projects; track project.title) {
-          <article class="project-card">
+          <article class="project-card" [id]="project.id">
             <a
               class="project-artwork"
               [href]="project.links[0].href"
@@ -95,7 +96,7 @@
             </a>
             <div class="project-details">
               <p class="project-eyebrow">{{ project.eyebrow }}</p>
-              <h2>{{ project.title }}</h2>
+              <h3>{{ project.title }}</h3>
               <p class="project-description">{{ project.description }}</p>
               <ul class="project-tags" aria-label="Technologies">
                 @for (tag of project.tags; track tag) {
@@ -123,18 +124,5 @@
     </div>
   </section>
 
-  <section style="background-color: #efeae1" id="contact">
-    <div style="padding-top: 60px; padding-bottom: 60px" class="content">
-      <h1>Please get in touch!</h1>
-      <br />
-      <p>
-        If you want to work on a project together or just want to connect, feel free to reach out on
-        <a href="https://www.linkedin.com/in/rohanfredriksson/">LinkedIn</a>.
-      </p>
-    </div>
-  </section>
-
-  <section id="footer">
-    <app-footer />
-  </section>
+  <app-footer [contact]="true" />
 </div>

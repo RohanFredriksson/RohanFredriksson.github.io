@@ -2,91 +2,96 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background-color: #101517;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: var(--bg-dark);
 }
 
 .nav {
+  box-sizing: border-box;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  height: 64px;
-  padding: 0 clamp(20px, 5vw, 75px);
+  column-gap: 24px;
+  max-width: 1180px;
+  min-height: 64px;
+  margin: 0 auto;
+  padding: 8px 6vw;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  padding: 10px 0;
+  color: var(--paper);
+  font-family: 'Lora', serif;
+  font-size: 1.125rem;
+  font-weight: 500;
   text-decoration: none;
+  transition: opacity 0.25s ease, color 0.2s ease;
+
+  &:hover {
+    color: var(--purple);
+  }
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  font-family: 'Lora', serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  background: var(--purple);
+// Kept in the layout so the links don't jump when it appears.
+.brand-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
-.brand-name {
-  color: #ffffff;
-  font-family: 'Lora', serif;
-  font-size: clamp(1.05rem, 2.5vw, 1.2rem);
-  letter-spacing: 0.02em;
-  transition: color 0.2s ease;
-
-  @media screen and (max-width: 480px) {
+// On a phone the home page's links fill the bar; the name is already the page title.
+@media (max-width: 599px) {
+  .has-sections .brand {
     display: none;
   }
 }
 
-.brand:hover .brand-name {
-  color: var(--purple);
-}
-
 .nav-links {
   display: flex;
-  gap: clamp(16px, 3vw, 36px);
-  margin: 0;
+  gap: clamp(16px, 3vw, 32px);
+  margin: 0 0 0 auto;
   padding: 0;
   list-style: none;
 }
 
 .nav-link {
   position: relative;
-  background: none;
-  border: none;
-  padding: 4px 0;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.78);
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--on-night-text);
   font-family: 'Lora', serif;
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  font-size: 1rem;
+  text-decoration: none;
   transition: color 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  &:hover,
+  &[aria-current] {
+    color: var(--paper);
+  }
+
+  &:hover::after,
+  &[aria-current]::after {
+    transform: scaleX(1);
+  }
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: var(--brand-gradient);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.25s ease;
-}
-
-.nav-link:hover {
-  color: #ffffff;
-}
-
-.nav-link:hover::after {
-  transform: scaleX(1);
+@media (prefers-reduced-motion: reduce) {
+  .brand,
+  .nav-link,
+  .nav-link::after {
+    transition: none;
+  }
 }

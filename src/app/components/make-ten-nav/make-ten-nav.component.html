@@ -1,0 +1,22 @@
+<nav class="mt-nav" aria-label="Make Ten">
+  <ul>
+    @for (page of pages; track page.path) {
+      <li>
+        <a
+          [routerLink]="page.path"
+          routerLinkActive
+          #active="routerLinkActive"
+          [routerLinkActiveOptions]="{ exact: true }"
+          [attr.aria-current]="active.isActive ? 'page' : null"
+        >
+          {{ page.label }}
+        </a>
+      </li>
+    }
+    <li>
+      <a [href]="appStoreUrl" target="_blank" rel="noopener noreferrer">
+        App Store <span aria-hidden="true">↗</span>
+      </a>
+    </li>
+  </ul>
+</nav>

@@ -1,33 +1,102 @@
 .footer {
-  align-items: center;
-  background-color: #101517;
+  background-color: var(--bg-dark);
+}
+
+.footer-inner {
   box-sizing: border-box;
-  color: white;
-  column-gap: 24px;
-  display: grid;
-  flex-shrink: 0;
-  grid-template-columns: 141px 108px 150px;
-  justify-content: center;
-  line-height: 21.6px;
-  padding: 20px 0;
-  row-gap: 24px;
-  text-align: center;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
 
-  .left {
-    text-align: right;
-  }
+.footer-contact {
+  padding: clamp(72px, 10vw, 128px) 0 clamp(56px, 8vw, 96px);
+}
 
-  .right {
-    text-align: left;
-  }
+.footer-title {
+  max-width: 22ch;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  color: var(--on-night-text);
+  font-family: 'Lora', serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
 
-  @media (max-width: 470px) {
-    grid-template-columns: 130px 108px;
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(32px, 5vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: var(--paper);
+    font-family: 'Lora', serif;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-decoration: underline;
+    text-decoration-color: var(--on-night-rule);
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.14em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+
+    &:hover {
+      color: var(--purple);
+      text-decoration-color: currentColor;
+    }
   }
 }
 
-.role {
-  @media (max-width: 470px) {
-    display: none;
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 40px;
+  padding: 32px 0;
+}
+
+.footer-contact + .footer-bottom {
+  padding-top: 0;
+}
+
+.footer-name {
+  color: var(--paper);
+  font-family: 'Lora', serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.footer-role {
+  color: var(--on-night-muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding: 12px 0;
+    color: var(--on-night-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--on-night-rule);
+    text-underline-offset: 5px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+
+    &:hover {
+      color: var(--paper);
+      text-decoration-color: currentColor;
+    }
   }
 }

@@ -5,6 +5,8 @@ import { HeaderComponent, NavSection } from '../../components/header/header.comp
 import { HoverGifComponent } from '../../components/hover-gif/hover-gif.component';
 
 interface Project {
+  /** Anchor for the project's card, linked from the hero. */
+  id: string;
   title: string;
   eyebrow: string;
   description: string;
@@ -29,6 +31,7 @@ interface ProjectLink {
 export class HomeComponent {
   readonly projects: Project[] = [
     {
+      id: 'make-ten',
       title: 'Make Ten',
       eyebrow: 'A little puzzle for the commute',
       description:
@@ -39,10 +42,11 @@ export class HomeComponent {
       tags: ['Ionic', 'Angular', 'Capacitor'],
       links: [
         { label: 'App Store', href: 'https://apps.apple.com/us/app/make-ten/id6784924394' },
-        { label: 'Web app', href: '/make-ten' }
+        { label: 'Web solver', href: '/make-ten' }
       ]
     },
     {
+      id: 'bigtwodle',
       title: 'Bigtwodle',
       eyebrow: 'A daily Big Two puzzle',
       description:
@@ -54,6 +58,7 @@ export class HomeComponent {
       links: [{ label: 'Play', href: 'https://bigtwodle.com' }]
     },
     {
+      id: 'agglomerative-clustering',
       title: 'Agglomerative Clustering',
       eyebrow: 'Exact Ward colour quantization',
       description:
@@ -68,38 +73,48 @@ export class HomeComponent {
       ]
     },
     {
+      id: 'pancake-engine',
       title: 'Pancake Engine',
       eyebrow: 'A foundation for 2D games',
       description:
         'A lightweight C++ game engine with graphics, audio, input, and an entity-component system. Built to make creating and extending 2D games approachable.',
-      imageSrc: '/pancake-static.png',
-      animationSrc: '/pancake.gif',
+      imageSrc: '/pancake-static.webp',
+      animationSrc: '/pancake.mp4',
       imageAlt: 'A 2D game running in Pancake Engine',
       tags: ['C++', 'OpenGL', 'Game development'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/PancakeEngine' }]
     },
     {
+      id: 'fractal-explore',
       title: 'Fractal Explore',
       eyebrow: 'Real-time mathematical landscapes',
       description:
         'Explore fractals by zooming and panning through their intricate detail. GPU shaders turn what once took minutes to render into a real-time experience.',
-      imageSrc: '/fractal-explore-static.png',
-      animationSrc: '/fractal-explore.gif',
+      imageSrc: '/fractal-explore-static.webp',
+      animationSrc: '/fractal-explore.mp4',
       imageAlt: 'Zooming into a colourful fractal in Fractal Explore',
       tags: ['C++', 'OpenGL', 'GLSL'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/FractalExplore' }]
     },
     {
+      id: 'gif-to-contribution',
       title: 'GIF to Contribution',
       eyebrow: 'A creative twist on the contribution graph',
       description:
         'Turn videos and GIFs into animations inspired by GitHub contribution graphs. A playful image-processing tool with themes for light and dark profiles.',
-      imageSrc: '/gif-to-contribution-static.png',
-      animationSrc: '/gif-to-contribution.gif',
+      imageSrc: '/gif-to-contribution-static.webp',
+      animationSrc: '/gif-to-contribution.webp',
       imageAlt: 'An animation made from GitHub-style contribution squares',
       tags: ['Python', 'OpenCV', 'Pillow'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/GIF-to-Contribution' }]
     }
+  ];
+
+  readonly toolGroups: { label: string; tools: string[] }[] = [
+    { label: 'Languages', tools: ['TypeScript', 'JavaScript', 'Python', 'C++', 'C'] },
+    { label: 'Web', tools: ['Angular', 'React', 'HTML', 'CSS'] },
+    { label: 'Graphics and games', tools: ['OpenGL', 'Godot'] },
+    { label: 'Tools and libraries', tools: ['CDK', 'discord.js', 'Git'] }
   ];
 
   readonly sections: NavSection[] = [
@@ -107,9 +122,4 @@ export class HomeComponent {
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' }
   ];
-
-  scrollTo(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  }
 }
