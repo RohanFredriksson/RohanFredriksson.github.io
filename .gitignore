@@ -41,3 +41,9 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Impeccable (UI skill): local caches, and the engine binary its launcher downloads
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
+.impeccable/config.local.json
+.claude/skills/impeccable/scripts/bin/
