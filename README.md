@@ -57,3 +57,27 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## AI-assisted development
+
+[AGENTS.md](./AGENTS.md) is the rulebook, and [CLAUDE.md](./CLAUDE.md) imports it for Claude Code. Open the repository
+root so the assistant finds them. The UI direction is in [DESIGN.md](./DESIGN.md).
+
+The setup started as a copy of bigtwodle's, without Copilot, and is this repo's own: change it here directly.
+
+- **Skills:** `frontend-design`, `design-taste-frontend` and `impeccable` are vendored at pinned versions in
+  `.claude/skills/`. To upgrade, bump the refs in `scripts/vendor-ui-skills.sh`, run it (it needs `git` and `rsync`),
+  review the diff and commit. Impeccable's engine binary (`scripts/bin/`) is downloaded on first use and is git-ignored.
+- **Design hooks:** `.claude/settings.json` runs Impeccable's detector at session start, after each Edit/Write, and as a
+  deeper pass when a turn stops. The commands defer to a user-level Impeccable install if you have one. Locally, warm
+  the engine once before relying on the short hook timeouts:
+  `.claude/skills/impeccable/scripts/impeccable engine-probe`.
+- **Browser:** `.mcp.json` starts the Playwright MCP through `scripts/playwright-mcp.sh`. It is headed locally, and
+  headless without a sandbox in a Claude cloud session. On a display-less local host, set
+  `PLAYWRIGHT_MCP_HEADLESS=true`.
+- **Claude Code on the web:** `scripts/cloud-session-start.sh` runs at session start. It runs `npm ci` at the
+  repository root, then installs Chromium and warms Impeccable's engine. Locally it does nothing. A failed step is
+  reported and the session still starts. Re-run it by hand with
+  `CLAUDE_CODE_REMOTE=true bash scripts/cloud-session-start.sh`.
+  The cloud environment's network access must allow `cdn.playwright.dev`, `playwright.download.prss.microsoft.com`,
+  `playwright.azureedge.net` and `impeccable.style` (Custom, keeping the default list).
