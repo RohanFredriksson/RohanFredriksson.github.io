@@ -78,8 +78,8 @@ export class HomeComponent {
       eyebrow: 'A foundation for 2D games',
       description:
         'A lightweight C++ game engine with graphics, audio, input, and an entity-component system. Built to make creating and extending 2D games approachable.',
-      imageSrc: '/pancake-static.png',
-      animationSrc: '/pancake.gif',
+      imageSrc: '/pancake-static.webp',
+      animationSrc: '/pancake.mp4',
       imageAlt: 'A 2D game running in Pancake Engine',
       tags: ['C++', 'OpenGL', 'Game development'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/PancakeEngine' }]
@@ -90,8 +90,8 @@ export class HomeComponent {
       eyebrow: 'Real-time mathematical landscapes',
       description:
         'Explore fractals by zooming and panning through their intricate detail. GPU shaders turn what once took minutes to render into a real-time experience.',
-      imageSrc: '/fractal-explore-static.png',
-      animationSrc: '/fractal-explore.gif',
+      imageSrc: '/fractal-explore-static.webp',
+      animationSrc: '/fractal-explore.mp4',
       imageAlt: 'Zooming into a colourful fractal in Fractal Explore',
       tags: ['C++', 'OpenGL', 'GLSL'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/FractalExplore' }]
@@ -102,8 +102,8 @@ export class HomeComponent {
       eyebrow: 'A creative twist on the contribution graph',
       description:
         'Turn videos and GIFs into animations inspired by GitHub contribution graphs. A playful image-processing tool with themes for light and dark profiles.',
-      imageSrc: '/gif-to-contribution-static.png',
-      animationSrc: '/gif-to-contribution.gif',
+      imageSrc: '/gif-to-contribution-static.webp',
+      animationSrc: '/gif-to-contribution.webp',
       imageAlt: 'An animation made from GitHub-style contribution squares',
       tags: ['Python', 'OpenCV', 'Pillow'],
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/GIF-to-Contribution' }]

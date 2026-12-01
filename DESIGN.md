@@ -264,7 +264,11 @@ Long documents open with a Mist panel (8px radius) listing their sections, in tw
 
 ### Hover artwork (signature)
 Each project card, and each artwork tile in the hero, shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on
-hover, while the image scales to 1.03 over 0.6s. The still sets the size; the animation covers it.
+hover, while the image scales to 1.03 over 0.6s (no scale with reduced motion). The still sets the size; the animation
+covers it. Animations download only on the first hover, so touch devices never fetch them, and the cross-fade waits
+until the animation has loaded or started playing. Use MP4 (H.264) for photographic animation, lossless animated WebP
+for pixel art and flat colour, and WebP or JPEG stills; GIF is not used. Stills on the first screen load eagerly
+(`[lazy]="false"`), the rest lazily.
 
 ### Project links
 Slate Inter 600 links with an arrow in Muted Plum (↗ for external, → for on-site). On hover or focus the text turns

@@ -1,6 +1,5 @@
 .gif-container {
   position: relative;
-  width: fit-content;
   line-height: 0;
   overflow: hidden;
 }
@@ -12,14 +11,12 @@
   transition: opacity 0.4s ease, transform 0.6s ease;
 }
 
-.gif-image.static {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 1;
-}
-
+// The still sets the size; the animation, added on first hover, covers it.
 .gif-image.animated {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
 }
 
@@ -27,24 +24,13 @@
   transform: scale(1.03);
 }
 
-.gif-container:hover .gif-image.static {
+// Cross-fade only once the animation can show, so a slow load keeps the still in place.
+.gif-container.is-playing .gif-image.static {
   opacity: 0;
 }
 
-.gif-container:hover .gif-image.animated {
+.gif-container.is-playing .gif-image.animated {
   opacity: 1;
-}
-
-// A video has no size until its metadata loads, so the still sets the size and the video covers it.
-.gif-container.has-video .gif-image.static {
-  position: relative;
-}
-
-.gif-container.has-video .gif-image.animated {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {

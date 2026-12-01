@@ -24,7 +24,7 @@
               <a class="hero-tile" [href]="'#' + project.id">
                 <span class="hero-tile-art">
                   @if (project.animationSrc) {
-                    <app-hover-gif [animationSrc]="project.animationSrc" [frameSrc]="project.imageSrc" alt="" />
+                    <app-hover-gif [animationSrc]="project.animationSrc" [frameSrc]="project.imageSrc" alt="" [lazy]="false" />
                   } @else {
                     <img [src]="project.imageSrc" alt="" />
                   }
