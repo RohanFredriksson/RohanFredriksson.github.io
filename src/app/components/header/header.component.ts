@@ -40,9 +40,10 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) this.activeId.set(entry.target.id);
-          else if (this.activeId() === entry.target.id) this.activeId.set(null);
+          if (entry.isIntersecting) this.crossing.add(entry.target.id);
+          else this.crossing.delete(entry.target.id);
         }
+        this.updateActive();
       },
       { rootMargin: '-72px 0px -70% 0px' }
     );
@@ -51,9 +52,22 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
       if (element) sectionObserver.observe(element);
     }
     this.observers.push(sectionObserver);
+
+    window.addEventListener('scroll', this.updateActive, { passive: true });
   }
+
+  private readonly crossing = new Set<string>();
+
+  // The last section can be too short to reach that line, so it is current once the page bottoms out.
+  private readonly updateActive = (): void => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const last = this.sections[this.sections.length - 1].id;
+    const crossing = this.sections.find((section) => this.crossing.has(section.id));
+    this.activeId.set(atBottom ? last : (crossing?.id ?? null));
+  };
 
   ngOnDestroy(): void {
     this.observers.forEach((observer) => observer.disconnect());
+    window.removeEventListener('scroll', this.updateActive);
   }
 }

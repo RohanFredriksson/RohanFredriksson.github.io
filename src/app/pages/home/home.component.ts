@@ -110,6 +110,13 @@ export class HomeComponent {
     }
   ];
 
+  readonly toolGroups: { label: string; tools: string[] }[] = [
+    { label: 'Languages', tools: ['TypeScript', 'JavaScript', 'Python', 'C++', 'C'] },
+    { label: 'Web', tools: ['Angular', 'React', 'HTML', 'CSS'] },
+    { label: 'Graphics and games', tools: ['OpenGL', 'Godot'] },
+    { label: 'Tools and libraries', tools: ['CDK', 'discord.js', 'Git'] }
+  ];
+
   readonly sections: NavSection[] = [
     { label: 'About', id: 'about' },
     { label: 'Projects', id: 'projects' },

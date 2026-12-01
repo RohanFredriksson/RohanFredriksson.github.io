@@ -11,6 +11,10 @@
   --blue: #00bbf9;
   --teal: #00f5d4;
   --accent: #9b5de5;
+  --white: #ffffff;
+  --mist: #f6f7f7;
+  --graphite: #414b53;
+  --plum: #67517c;
   --brand-gradient: linear-gradient(90deg, #9b5de5, #f15bb5, #00bbf9, #00f5d4);
   --radius: 8px;
 }
@@ -42,9 +46,6 @@ h2 {
   font-weight: 300;
 }
 
-section {
-  box-shadow: inset 0 5px 5px -5px rgba(0, 0, 0, 0.1);
-}
 
 .content {
   font-size: calc(15px + 0.390625vw);
@@ -58,27 +59,38 @@ section {
   }
 }
 
-.column-container {
-  display: flex;
-  flex-direction: column;
-
-  @media screen and (min-width: 769px) {
-    flex-direction: row;
-  }
+// Home page bands share one column, so every section starts on the same left edge.
+.section-inner {
+  box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 112px) 6vw;
+  color: var(--ink);
 }
 
-.column {
-  width: 100%;
-  margin-right: 0;
-
-  @media screen and (min-width: 769px) {
-    width: 45%;
-    margin-right: 10%;
-  }
+.section-title {
+  margin-bottom: clamp(24px, 3vw, 36px);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
-.badge {
-  margin-right: 5px;
+.button {
+  display: inline-block;
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: var(--plum);
+  }
 }
 
 // Browser surfaces in the house colours.
