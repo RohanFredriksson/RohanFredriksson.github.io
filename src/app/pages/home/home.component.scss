@@ -196,6 +196,18 @@
   line-height: 1.55;
 }
 
+.contact-email {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-decoration-color: rgba(16, 21, 23, 0.3);
+  text-underline-offset: 5px;
+
+  &:hover {
+    color: var(--plum);
+    text-decoration-color: currentColor;
+  }
+}
+
 .contact-actions {
   display: flex;
   flex-wrap: wrap;

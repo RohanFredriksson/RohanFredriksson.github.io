@@ -215,7 +215,7 @@ are reserved for tags. Project artwork is square (aspect-ratio 1) and clipped to
 ### Buttons
 One solid button per screen at most, sized for a thumb, beside an underlined text link when there is a second action.
 - **Shape:** gently rounded (8px).
-- **Primary** (`.button`): Night fill, white Inter 600 text, 14px 24px padding. Used once, for Contact's LinkedIn link.
+- **Primary** (`.button`): Night fill, white Inter 600 text, 14px 24px padding. Used once, for Contact's "Email me".
 - **Hover:** fills Muted Plum (white text stays above 4.5:1). Colour transitions at 0.2s ease.
 - **Text links:** Inter 600, underlined at a 5px offset in a faint tone that turns solid on hover.
 
@@ -240,8 +240,8 @@ One solid button per screen at most, sized for a thumb, beside an underlined tex
   on the home page at all. Other pages always show it.
 
 ### Footer
-Night band in the shared column: the Lora name with "Software engineer in Sydney" beneath on the left, GitHub and
-LinkedIn as underlined text links on the right. Wraps to one column on phones.
+Night band in the shared column: the Lora name with "Software engineer in Sydney" (Inter) beneath on the left, GitHub,
+LinkedIn and Email as underlined text links on the right. Wraps to one column on phones.
 
 ### Hover artwork (signature)
 Each project card, and each artwork tile in the hero, shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on
