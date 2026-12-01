@@ -5,6 +5,8 @@ import { HeaderComponent, NavSection } from '../../components/header/header.comp
 import { HoverGifComponent } from '../../components/hover-gif/hover-gif.component';
 
 interface Project {
+  /** Anchor for the project's card, linked from the hero. */
+  id: string;
   title: string;
   eyebrow: string;
   description: string;
@@ -29,6 +31,7 @@ interface ProjectLink {
 export class HomeComponent {
   readonly projects: Project[] = [
     {
+      id: 'make-ten',
       title: 'Make Ten',
       eyebrow: 'A little puzzle for the commute',
       description:
@@ -43,6 +46,7 @@ export class HomeComponent {
       ]
     },
     {
+      id: 'bigtwodle',
       title: 'Bigtwodle',
       eyebrow: 'A daily Big Two puzzle',
       description:
@@ -54,6 +58,7 @@ export class HomeComponent {
       links: [{ label: 'Play', href: 'https://bigtwodle.com' }]
     },
     {
+      id: 'agglomerative-clustering',
       title: 'Agglomerative Clustering',
       eyebrow: 'Exact Ward colour quantization',
       description:
@@ -68,6 +73,7 @@ export class HomeComponent {
       ]
     },
     {
+      id: 'pancake-engine',
       title: 'Pancake Engine',
       eyebrow: 'A foundation for 2D games',
       description:
@@ -79,6 +85,7 @@ export class HomeComponent {
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/PancakeEngine' }]
     },
     {
+      id: 'fractal-explore',
       title: 'Fractal Explore',
       eyebrow: 'Real-time mathematical landscapes',
       description:
@@ -90,6 +97,7 @@ export class HomeComponent {
       links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/FractalExplore' }]
     },
     {
+      id: 'gif-to-contribution',
       title: 'GIF to Contribution',
       eyebrow: 'A creative twist on the contribution graph',
       description:
@@ -107,9 +115,4 @@ export class HomeComponent {
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' }
   ];
-
-  scrollTo(sectionId: string): void {
-    const element = document.getElementById(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  }
 }

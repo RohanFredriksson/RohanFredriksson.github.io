@@ -3,21 +3,37 @@
 
   <section class="hero" id="home">
     <div class="hero-content">
-      <p class="hero-eyebrow">Software engineer in Sydney</p>
       <h1 class="hero-name">Rohan Fredriksson</h1>
-      <div class="hero-rule"></div>
-      <p class="hero-role">Games, graphics, and thoughtful tools.</p>
-      <p class="hero-tagline">
-        From real-time fractals and game engines to daily puzzles and colour science,
-        I build software with an eye for craft and design.
-      </p>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary" (click)="scrollTo('projects')">
-          View Projects
-        </button>
-        <button type="button" class="btn btn-secondary" (click)="scrollTo('contact')">
-          Get in Touch
-        </button>
+
+      <div class="hero-body">
+        <div class="hero-intro">
+          <p class="hero-role">A software engineer in Sydney making games, graphics, and thoughtful tools.</p>
+          <p class="hero-tagline">
+            From real-time fractals and game engines to daily puzzles and colour science,
+            I build software with an eye for craft and design.
+          </p>
+          <p class="hero-links">
+            <a href="https://github.com/RohanFredriksson" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/rohanfredriksson/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
+        </div>
+
+        <ul class="hero-work" aria-label="Projects">
+          @for (project of projects; track project.id) {
+            <li>
+              <a class="hero-tile" [href]="'#' + project.id">
+                <span class="hero-tile-art">
+                  @if (project.animationSrc) {
+                    <app-hover-gif [animationSrc]="project.animationSrc" [frameSrc]="project.imageSrc" alt="" />
+                  } @else {
+                    <img [src]="project.imageSrc" alt="" />
+                  }
+                </span>
+                <span class="hero-tile-title">{{ project.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </section>
@@ -75,7 +91,7 @@
       </p>
       <div class="project-grid">
         @for (project of projects; track project.title) {
-          <article class="project-card">
+          <article class="project-card" [id]="project.id">
             <a
               class="project-artwork"
               [href]="project.links[0].href"
