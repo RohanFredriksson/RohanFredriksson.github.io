@@ -15,7 +15,6 @@
           <p class="hero-links">
             <a href="https://github.com/RohanFredriksson" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.linkedin.com/in/rohanfredriksson/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="mailto:rohan.fredriksson.developer@gmail.com">Email</a>
           </p>
         </div>
 
@@ -125,32 +124,5 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="section-inner contact-inner">
-      <h2 class="section-title">Get in touch</h2>
-      <div>
-        <p class="contact-text">
-          If you want to work on a project together or just want to connect, send me an email.
-        </p>
-        <div class="contact-actions">
-          <a class="button" [href]="'mailto:' + email">Email me</a>
-          <button type="button" class="contact-link" (click)="copyEmail()">
-            {{ copyState() === 'copied' ? 'Copied' : 'Copy address' }}
-          </button>
-          <span class="visually-hidden" aria-live="polite">
-            @if (copyState() === 'copied') {
-              Email address copied
-            } @else if (copyState() === 'failed') {
-              Couldn't copy. The address is {{ email }}
-            }
-          </span>
-        </div>
-        @if (copyState() === 'failed') {
-          <p class="contact-fallback">{{ email }}</p>
-        }
-      </div>
-    </div>
-  </section>
-
-  <app-footer />
+  <app-footer [contact]="true" />
 </div>

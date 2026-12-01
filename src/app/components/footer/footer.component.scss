@@ -4,27 +4,76 @@
 
 .footer-inner {
   box-sizing: border-box;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 6vw;
+}
+
+.footer-contact {
+  padding: clamp(72px, 10vw, 128px) 0 clamp(56px, 8vw, 96px);
+}
+
+.footer-title {
+  max-width: 22ch;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  color: rgba(255, 255, 255, 0.72);
+  font-family: 'Lora', serif;
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(32px, 5vw, 64px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    color: var(--paper);
+    font-family: 'Lora', serif;
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.2);
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.14em;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+
+    &:hover {
+      color: var(--purple);
+      text-decoration-color: currentColor;
+    }
+  }
+}
+
+.footer-bottom {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px 40px;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 40px 6vw;
+  gap: 12px 40px;
+  padding: 32px 0;
+}
+
+.footer-contact + .footer-bottom {
+  padding-top: 0;
 }
 
 .footer-name {
   color: var(--paper);
   font-family: 'Lora', serif;
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
 .footer-role {
-  margin-top: 4px;
   color: rgba(255, 255, 255, 0.66);
-  font-size: 0.9375rem;
+  font-family: var(--font-body);
   font-weight: 400;
 }
 

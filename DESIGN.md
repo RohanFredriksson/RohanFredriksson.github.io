@@ -68,14 +68,6 @@ spacing:
   container-max: "1180px"
   header-height: "64px"
 components:
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.white}"
-    rounded: "{rounded.base}"
-    padding: "14px 24px"
-  button-primary-hover:
-    backgroundColor: "{colors.plum}"
-    textColor: "{colors.white}"
   project-card:
     backgroundColor: "{colors.white}"
     rounded: "{rounded.base}"
@@ -104,7 +96,7 @@ front door (the sticky header and the hero) gives way to light paper sections wh
 framed cards. The colour lives in the project artwork, which wakes up on hover, and in a single four-colour gradient
 used as a thin rule or underline.
 
-Components are tactile and confident: one solid button beside underlined text links, cards with a firm hairline
+Components are tactile and confident: underlined text links rather than buttons, cards with a firm hairline
 edge, pill tags, and links whose arrow nudges when you reach for them. Nothing floats or glows; the craft shows in
 small, exact responses to the pointer.
 
@@ -123,12 +115,12 @@ A near-black night and soft paper neutrals, with purple as the one interactive a
 back for thin lines.
 
 ### Primary
-- **Signal Purple** (#9b5de5, `--purple`): the interactive accent. Hover state of both buttons, the brand-name and
+- **Signal Purple** (#9b5de5, `--purple`): the interactive accent. Hover state of the wordmark, the contact links and
   project-link hover colour, focus rings and text selection. Also the first stop of the brand gradient.
 
 ### Secondary
-- **Muted Plum** (#67517c, `--plum`): project eyebrows, the project-link arrow, and the primary button's hover fill;
-  the quiet, readable version of purple on light surfaces.
+- **Muted Plum** (#67517c, `--plum`): project eyebrows and the project-link arrow; the quiet, readable version of purple
+  on light surfaces.
 - **Deep Plum** (#49365c) on **Lilac Wash** (#f2eff6): the project tag pills.
 
 ### Tertiary
@@ -138,11 +130,11 @@ back for thin lines.
 
 ### Neutral
 - **Night** (#101517, `--bg-dark`, also `--ink`): page background, header, hero, footer, project artwork backdrop, and
-  the primary button.
+  the closing Contact band.
 - **Paper** (#fbfafe, `--paper`): the hero name, and the home page's base background.
-- **White** (#ffffff, `--white`): the About and Contact bands, project cards, and primary-button text.
+- **White** (#ffffff, `--white`): the About band and project cards.
 - **Mist** (#f6f7f7, `--mist`): the Projects band.
-- **Linen** (#efeae1): retired; the Contact band is now White.
+- **Linen** (#efeae1): retired; Contact is now part of the Night footer.
 - **Slate** (#253035): project-link text.
 - **Graphite** (#414b53, `--graphite`): project descriptions and the About tool lists.
 - **Muted** (#55606a, `--muted`): declared for secondary text; not used yet.
@@ -170,9 +162,10 @@ the personal voice; Inter stays out of its way.
 - **Display** (Lora 500, min(max(3rem, 7vw), 6rem, 12.5vw), line-height 1.02, -0.015em): the hero name only, the
   page's one `h1`. The vw cap keeps it on screen at large text sizes.
 - **Headline** (Lora 500, clamp(2rem, 1.5rem + 1.6vw, 2.75rem), line-height 1.1): section headings (`.section-title`,
-  `h2`: "About me", "Projects", "Get in touch").
+  `h2`: "About me", "Projects"). Contact's question is an `h2` in Lora 500 at clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem),
+  white 0.72, and its LinkedIn and GitHub links are set at clamp(2.5rem, 1.6rem + 4vw, 5rem) as the band's display type.
 - **Title** (Lora 500, 1.5rem): project card names (`h3`).
-- **Lead** (Inter 400, clamp(1.25rem, 2vw, 1.6rem)): the hero role line; Contact's sentence at 1.25rem.
+- **Lead** (Inter 400, clamp(1.25rem, 2vw, 1.6rem)): the hero role line.
 - **Body** (Inter 400, 1rem, line-height 1.65): project descriptions. Section copy (About, the Projects intro) is
   1.125rem, capped at 60ch. Hero tagline is clamp(1rem, 1.3vw, 1.125rem) at line-height 1.6, capped at 44ch. All sizes
   are in rem so they follow the reader's text size. The Make Ten pages still use the older fluid `.content` size.
@@ -180,14 +173,15 @@ the personal voice; Inter stays out of its way.
 - **Nav** (Lora, 1rem; the wordmark 1.125rem 500): header links and the wordmark, and the footer name.
 
 ### Named Rules
-**The Serif Speaks Rule.** Lora is for names, headings and navigation. Paragraphs, buttons, tags and labels are Inter.
+**The Serif Speaks Rule.** Lora is for names, headings and navigation (the large Contact links count as navigation).
+Paragraphs, buttons, tags and labels are Inter.
 
 ## Layout
 
-A single long home page of full-width bands (hero, About, Projects, Contact, footer), each with its own background
+A single long home page of full-width bands (hero, About, Projects, then Contact and the footer as one Night band), each with its own background
 tone, under a 64px sticky header. Every band, the header and the footer centre their content in the same 1180px column
 with 6vw side padding (`.section-inner`), so everything shares one left edge. Bands are clamp(64px, 9vw, 112px) tall
-above and below. The hero, About and Contact split into 5/7 or 7/5 columns from 900px.
+above and below. The hero and About split into 5/7 or 7/5 columns from 900px.
 
 The project grid is one column, two from 700px and three from 1100px, with 24px gaps. Cards stretch to equal height and
 push their tags and links to the bottom so rows line up. The hero is as tall as its content: the name full width, then
@@ -213,11 +207,10 @@ are reserved for tags. Project artwork is square (aspect-ratio 1) and clipped to
 ## Components
 
 ### Buttons
-One solid button per screen at most, sized for a thumb, beside an underlined text link when there is a second action.
-- **Shape:** gently rounded (8px).
-- **Primary** (`.button`): Night fill, white Inter 600 text, 14px 24px padding. Used once, for Contact's "Email me".
-- **Hover:** fills Muted Plum (white text stays above 4.5:1). Colour transitions at 0.2s ease.
+There are no buttons on the site; actions are links.
 - **Text links:** Inter 600, underlined at a 5px offset in a faint tone that turns solid on hover.
+- **Contact links:** Lora display size on Night, Paper text with a faint 0.04em underline; hover turns them Signal
+  Purple with a solid underline. Colour transitions at 0.2s ease.
 
 ### Chips (project tags)
 - **Style:** Deep Plum text on Lilac Wash, pill radius, 5px 10px padding, 0.76em.
@@ -239,9 +232,12 @@ One solid button per screen at most, sized for a thumb, beside an underlined tex
 - **Home page:** the wordmark stays hidden while the hero name is on screen, then fades in; below 600px it is not shown
   on the home page at all. Other pages always show it.
 
-### Footer
-Night band in the shared column: the Lora name with "Software engineer in Sydney" (Inter) beneath on the left, GitHub,
-LinkedIn and Email as underlined text links on the right. Wraps to one column on phones.
+### Footer and Contact
+Night band in the shared column. On the home page (`<app-footer [contact]="true">`) it is the Contact section
+(`id="contact"`): the question "Working on something, or just want to connect?", then LinkedIn and GitHub as large Lora
+links, then a bottom line "Rohan Fredriksson, software engineer in Sydney" (name in Lora, the rest Inter at white 0.66).
+On other pages it is only that bottom line, with LinkedIn and GitHub as small text links on the right. The site shows no
+email address; the Make Ten support page keeps its own support address.
 
 ### Hover artwork (signature)
 Each project card, and each artwork tile in the hero, shows a still frame that cross-fades (0.4s) to its animation (GIF, WebP or muted looping video) on

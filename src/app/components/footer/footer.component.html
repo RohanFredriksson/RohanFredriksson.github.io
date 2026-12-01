@@ -1,14 +1,28 @@
-<footer class="footer">
+<footer class="footer" [attr.id]="contact ? 'contact' : null">
   <div class="footer-inner">
-    <div>
-      <p class="footer-name">Rohan Fredriksson</p>
-      <p class="footer-role">Software engineer in Sydney</p>
-    </div>
+    @if (contact) {
+      <div class="footer-contact">
+        <h2 class="footer-title">Working on something, or just want to connect?</h2>
+        <ul class="footer-contact-links">
+          @for (link of links; track link.href) {
+            <li><a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+          }
+        </ul>
+      </div>
+    }
 
-    <ul class="footer-links">
-      <li><a href="https://github.com/RohanFredriksson" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/rohanfredriksson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-      <li><a href="mailto:rohan.fredriksson.developer@gmail.com">Email</a></li>
-    </ul>
+    <div class="footer-bottom">
+      <p class="footer-name">
+        Rohan Fredriksson<span class="footer-role">, software engineer in Sydney</span>
+      </p>
+
+      @if (!contact) {
+        <ul class="footer-links">
+          @for (link of links; track link.href) {
+            <li><a [href]="link.href" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+          }
+        </ul>
+      }
+    </div>
   </div>
 </footer>
