@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, signal } from '@angular/core';
 
 import { FooterComponent } from '../../components/footer/footer.component';
 import { HeaderComponent, NavSection } from '../../components/header/header.component';
@@ -28,7 +28,11 @@ interface ProjectLink {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
+  readonly email = 'rohan.fredriksson.developer@gmail.com';
+  readonly copyState = signal<'idle' | 'copied' | 'failed'>('idle');
+  private copyTimer?: ReturnType<typeof setTimeout>;
+
   readonly projects: Project[] = [
     {
       id: 'make-ten',
@@ -122,4 +126,20 @@ export class HomeComponent {
     { label: 'Projects', id: 'projects' },
     { label: 'Contact', id: 'contact' }
   ];
+
+  async copyEmail(): Promise<void> {
+    clearTimeout(this.copyTimer);
+    try {
+      await navigator.clipboard.writeText(this.email);
+      this.copyState.set('copied');
+      this.copyTimer = setTimeout(() => this.copyState.set('idle'), 2500);
+    } catch {
+      // Without clipboard access, show the address so it can be copied by hand.
+      this.copyState.set('failed');
+    }
+  }
+
+  ngOnDestroy(): void {
+    clearTimeout(this.copyTimer);
+  }
 }

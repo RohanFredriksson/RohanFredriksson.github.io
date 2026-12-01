@@ -130,18 +130,24 @@
       <h2 class="section-title">Get in touch</h2>
       <div>
         <p class="contact-text">
-          If you want to work on a project together or just want to connect, email me at
-          <a class="contact-email" href="mailto:rohan.fredriksson.developer@gmail.com">rohan.fredriksson.<wbr />developer<wbr />@gmail.com</a>.
+          If you want to work on a project together or just want to connect, send me an email.
         </p>
-        <p class="contact-actions">
-          <a class="button" href="mailto:rohan.fredriksson.developer@gmail.com">Email me</a>
-          <a class="contact-link" href="https://www.linkedin.com/in/rohanfredriksson/" target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>
-          <a class="contact-link" href="https://github.com/RohanFredriksson" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-        </p>
+        <div class="contact-actions">
+          <a class="button" [href]="'mailto:' + email">Email me</a>
+          <button type="button" class="contact-link" (click)="copyEmail()">
+            {{ copyState() === 'copied' ? 'Copied' : 'Copy address' }}
+          </button>
+          <span class="visually-hidden" aria-live="polite">
+            @if (copyState() === 'copied') {
+              Email address copied
+            } @else if (copyState() === 'failed') {
+              Couldn't copy. The address is {{ email }}
+            }
+          </span>
+        </div>
+        @if (copyState() === 'failed') {
+          <p class="contact-fallback">{{ email }}</p>
+        }
       </div>
     </div>
   </section>
