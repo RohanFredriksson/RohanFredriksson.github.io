@@ -101,12 +101,15 @@ export class HomeComponent {
       title: 'GIF to Contribution',
       eyebrow: 'A creative twist on the contribution graph',
       description:
-        'Turn videos and GIFs into animations inspired by GitHub contribution graphs. A playful image-processing tool with themes for light and dark profiles.',
+        'Turn videos and GIFs into animations that look like the GitHub contribution graph, for your profile README. Try it in the browser, or keep it up to date with the command-line tool or a GitHub Action.',
       imageSrc: '/gif-to-contribution-static.webp',
       animationSrc: '/gif-to-contribution.webp',
       imageAlt: 'An animation made from GitHub-style contribution squares',
-      tags: ['Python', 'OpenCV', 'Pillow'],
-      links: [{ label: 'Source', href: 'https://github.com/RohanFredriksson/GIF-to-Contribution' }]
+      tags: ['Rust', 'WebAssembly', 'SVG'],
+      links: [
+        { label: 'Try it', href: 'https://rohanfredriksson.github.io/GIF-to-Contribution/' },
+        { label: 'Source', href: 'https://github.com/RohanFredriksson/GIF-to-Contribution' }
+      ]
     }
   ];
 
